@@ -1,0 +1,53 @@
+    scalarBudget
+    {
+        type coded;
+        libs ("libutilityFunctionObjects.so");
+        name dymScalarBudget;
+        executeControl timeStep;
+        executeInterval 1;
+        writeControl none;
+        codeInclude
+        #{
+            #include "fvMesh.H"
+            #include "surfaceFields.H"
+            #include "volFields.H"
+            #include "IOstreams.H"
+        #};
+        codeOptions
+        #{
+            -I$(LIB_SRC)/finiteVolume/lnInclude
+        #};
+        codeLibs
+        #{
+            -lfiniteVolume
+        #};
+        codeExecute
+        #{
+            const fvMesh& m = mesh();
+            const auto& tracer = m.lookupObject<volScalarField>("tracer");
+            const auto& rho = m.lookupObject<volScalarField>("rho");
+            const auto& nut = m.lookupObject<volScalarField>("nut");
+            const auto& phi = m.lookupObject<surfaceScalarField>("phi");
+            const scalar mass = gSum(m.V()*rho.primitiveField()*tracer.primitiveField());
+            scalar injected = 0, escaped = 0;
+            forAll(phi.boundaryField(), p)
+            {
+                const auto& bf = tracer.boundaryField()[p];
+                const auto& flux = phi.boundaryField()[p];
+                const scalarField sn(bf.snGrad());
+                const scalarField internal(bf.patchInternalField());
+                const auto& area = m.magSf().boundaryField()[p];
+                forAll(flux, face)
+                {
+                    const scalar d = 1.81e-5 + rho.boundaryField()[p][face]*nut.boundaryField()[p][face]/__SCHMIDT__;
+                    const scalar v = flux[face]*(flux[face] >= 0 ? internal[face] : bf[face]) - area[face]*d*sn[face];
+                    if (m.boundary()[p].name() == "exhaust") injected -= v;
+                    else escaped += v;
+                }
+            }
+            const unsigned int previousPrecision = Sout.precision();
+            Sout.precision(12);
+            Sout<< "DYM_BUDGET " << m.time().value() << ' ' << mass << ' ' << injected << ' ' << escaped << endl;
+            Sout.precision(previousPrecision);
+        #};
+    }

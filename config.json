@@ -1,0 +1,19 @@
+{
+  "schema": 5,
+  "generator": {"model": "Honda EU22i", "size": [0.509, 0.290, 0.425], "reference": "https://www.honda.co.uk/industrial/products/generators/inverter/specifications.html"},
+  "domain": [[-8, 12], [-6, 6], [0, 7]],
+  "building": [[-3.5, 0], [-2.8, 2.8], [0, 3.5]],
+  "door": {"width": 1.35, "height": 2.23},
+  "node_b": [0.11, -0.92, 1.5],
+  "node_a_offset": [0, 0.209, 0.27],
+  "node_size": [0.105, 0.075, 0.032],
+  "air": {"temperature": 293.15, "pressure": 101325, "wind_speed": 1.5, "wind_angle_deg": -50, "turbulent_schmidt": 0.85},
+  "exhaust": {"temperature": 393.15, "flow_m3_s": 0.004, "port_width": 0.06, "port_z": 0.23, "ramp_seconds": 0.5},
+  "timing": {"spinup": 10, "duration": 40, "sample": 5, "average_from": 20},
+  "field_grid": {"x": [0.04, 6.2, 53], "y": [-3.3, 5.2, 45], "z": [0.045, 3.3, 28]},
+  "scenarios": {
+    "off": {"distance": 1, "lateral": -1.80, "exhaust_sign": -1, "wind_sign": -1, "on": false},
+    "near": {"distance": 1, "lateral": -1.80, "exhaust_sign": -1, "wind_sign": -1, "on": true},
+    "far": {"distance": 5, "lateral": -1.80, "exhaust_sign": -1, "wind_sign": -1, "on": true}
+  }
+}

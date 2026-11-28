@@ -1,0 +1,1 @@
+window.DYM_FIELD={"frames":[{"t":0.0,"src":"assets/field-00.png"},{"t":5.0,"src":"assets/field-05.png"},{"t":10.0,"src":"assets/field-10.png"},{"t":15.0,"src":"assets/field-15.png"}],"source_sha256":"3a0aadb562576b3e17a12ac3a5e5154d9ebb154a11ab6bab6147c1d3e88fcb58","windScreen":[0.10473363532998414,0.003854381904947024],"speed":1.5};
